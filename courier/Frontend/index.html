@@ -1,0 +1,110 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Courier Management System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>Courier Management System</h1>
+
+    <div class="search">
+        <input id="searchTracking" type="text"
+            placeholder="Search tracking number">
+        <button id="btnSearch">Search</button>
+        <button id="btnAll" class="ghost">Show All</button>
+    </div>
+</header>
+
+<main>
+
+    <section class="panel">
+        <h2 id="formTitle">New Courier</h2>
+
+        <form id="courierForm">
+
+            <input type="hidden" id="courierId">
+
+            <label>Tracking Number
+                <input id="trackingNumber" required>
+            </label>
+
+            <label>Sender Name
+                <input id="senderName" required>
+            </label>
+
+            <label>Receiver Name
+                <input id="receiverName" required>
+            </label>
+
+            <label>Sender Address
+                <input id="senderAddress" required>
+            </label>
+
+            <label>Receiver Address
+                <input id="receiverAddress" required>
+            </label>
+
+            <label>Courier Status
+                <select id="courierStatus">
+                    <option>Booked</option>
+                    <option>In Transit</option>
+                    <option>Out for Delivery</option>
+                    <option>Delivered</option>
+                    <option>Cancelled</option>
+                </select>
+            </label>
+
+            <label>Booking Date
+                <input id="bookingDate" type="date" required>
+            </label>
+
+            <div class="actions">
+                <button type="submit" id="btnSave">Add Courier</button>
+                <button type="button" id="btnCancel"
+                    class="ghost" hidden>Cancel Edit</button>
+            </div>
+
+        </form>
+    </section>
+
+    <section class="panel wide">
+
+        <h2>Courier Details <span id="count"></span></h2>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Tracking Number</th>
+                        <th>Sender</th>
+                        <th>Receiver</th>
+                        <th>Sender Address</th>
+                        <th>Receiver Address</th>
+                        <th>Status</th>
+                        <th>Booking Date</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody id="tbody"></tbody>
+            </table>
+        </div>
+
+        <p id="empty" hidden>No couriers found.</p>
+
+    </section>
+
+</main>
+
+<div id="toast" role="status"></div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
